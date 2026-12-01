@@ -2,6 +2,8 @@
 
 A colorful Roman Urdu coding-learning website for young learners in Pakistan.
 
+Created by [moizshah](https://github.com/moizshah143).
+
 ## Live website
 
 [Open EDUVISTA](https://eduvista-pk.vercel.app/)
