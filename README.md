@@ -2,7 +2,7 @@
 
 A colorful Roman Urdu coding-learning website for young learners in Pakistan.
 
-Created by [moizshah](https://github.com/moizshah143).
+**Designed & Developed by Muhammad Moiz**.
 
 ## Live website
 
