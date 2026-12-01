@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eduvista-beta-nine.vercel.app/sitemap.xml
