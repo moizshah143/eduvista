@@ -2,6 +2,10 @@
 
 A colorful Roman Urdu coding-learning website for young learners in Pakistan.
 
+## Live website
+
+[Open EDUVISTA](https://eduvista-pk.vercel.app/)
+
 ## Pages
 - Home: introduction and learning paths
 - Courses: course overview
