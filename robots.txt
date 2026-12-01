@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eduvista-beta-nine.vercel.app/sitemap.xml
+Sitemap: https://eduvista-pk.vercel.app/sitemap.xml
