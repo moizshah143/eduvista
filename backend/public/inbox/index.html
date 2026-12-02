@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private inbox | EDUVISTA</title>
+  <style>
+    :root{color-scheme:light;--ink:#1c1a35;--paper:#fffdf5;--lime:#d3ff56;--pink:#ff6e9a;--purple:#7563ff;--line:#dcd8ec;--muted:#68667d}*{box-sizing:border-box}body{margin:0;background:#f4f1fb;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}.wrap{width:min(920px,calc(100% - 32px));margin:0 auto}.top{background:var(--ink);color:white;padding:28px 0}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:22px;font-weight:900;letter-spacing:.04em}.brand span{color:var(--lime)}.top p{margin:4px 0 0;color:#cfccdf}.card{background:var(--paper);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--purple);border-radius:16px;padding:24px;margin:32px 0}.eyebrow{font:700 12px/1.4 Consolas,monospace;letter-spacing:.12em;color:#6254d7;text-transform:uppercase}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0 12px}p{color:var(--muted)}label{display:block;font-weight:700;margin:18px 0 6px}input{width:100%;max-width:460px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;font:inherit}button{font:700 15px/1.2 inherit;cursor:pointer;border:2px solid var(--ink);border-radius:10px;padding:12px 16px;background:var(--lime);color:var(--ink)}button:hover{transform:translateY(-1px)}.actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}.quiet{background:transparent}.status{min-height:24px;color:var(--muted)}.message-list{display:grid;gap:14px;margin-top:20px}.message{border:1px solid var(--line);border-left:6px solid var(--pink);border-radius:12px;padding:16px;background:#fff}.message.read{border-left-color:#b8b3d0;opacity:.82}.message-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.message h2{font-size:16px;margin:0}.message time,.email{font-size:13px;color:var(--muted)}.message-body{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}.empty{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:560px){.top .wrap{align-items:flex-start;flex-direction:column}.card{padding:18px}.message-head{display:block}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><div><div class="brand">EDU<span>VISTA</span></div><p>Private contact inbox</p></div><div class="eyebrow" style="color:var(--lime)">MESSAGES ARE PRIVATE</div></div></header>
+  <main class="wrap">
+    <section class="card" id="login-card">
+      <div class="eyebrow">OWNER ACCESS</div><h1>Apna inbox kholo.</h1>
+      <p>Inbox password sirf apne paas rakho. Yeh page bachon ke liye nahi hai.</p>
+      <form id="login-form"><label for="password">Inbox password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button type="submit">Open private inbox →</button></div></form>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card" id="inbox-card" hidden>
+      <div class="actions" style="justify-content:space-between;margin-top:0"><div><div class="eyebrow">EDUVISTA MESSAGES</div><h1 style="margin-bottom:0">Private inbox</h1></div><button class="quiet" id="logout" type="button">Lock inbox</button></div>
+      <p class="status" id="inbox-status" role="status" aria-live="polite"></p><div class="message-list" id="messages"></div>
+    </section>
+  </main>
+  <script>
+    const loginCard=document.querySelector('#login-card');
+    const inboxCard=document.querySelector('#inbox-card');
+    const loginForm=document.querySelector('#login-form');
+    const loginStatus=document.querySelector('#login-status');
+    const inboxStatus=document.querySelector('#inbox-status');
+    const messageList=document.querySelector('#messages');
+    let inboxPassword='';
+    const safeText=(tag,text,className)=>{const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node;};
+    async function loadMessages(){
+      inboxStatus.textContent='Inbox khul raha hai…';messageList.replaceChildren();
+      try{
+        const response=await fetch('../api/inbox.php',{headers:{Authorization:`Bearer ${inboxPassword}`},cache:'no-store'});
+        const data=await response.json();
+        if(response.status===401){inboxPassword='';inboxCard.hidden=true;loginCard.hidden=false;loginStatus.textContent='Password durust nahi. Dobara koshish karein.';return;}
+        if(!response.ok||!data.ok)throw new Error(data.message||'Inbox abhi nahi khul saka.');
+        loginCard.hidden=true;inboxCard.hidden=false;
+        if(!data.messages.length){messageList.append(safeText('div','Abhi koi paigham nahi aaya.','empty'));inboxStatus.textContent='';return;}
+        inboxStatus.textContent=`${data.messages.length} recent message${data.messages.length===1?'':'s'}`;
+        for(const item of data.messages){
+          const article=document.createElement('article');article.className='message'+(Number(item.is_read)?' read':'');
+          const header=document.createElement('div');header.className='message-head';
+          const title=safeText('h2',item.sender_role==='teacher'?'Teacher':'Parent/guardian');
+          const time=safeText('time',new Date(item.created_at.replace(' ','T')+'Z').toLocaleString());header.append(title,time);article.append(header);
+          if(item.reply_email)article.append(safeText('p',`Reply email: ${item.reply_email}`,'email'));
+          article.append(safeText('p',item.message,'message-body'));
+          if(!Number(item.is_read)){const button=safeText('button','Mark as read');button.type='button';button.addEventListener('click',()=>markRead(item.id));article.append(button);}
+          messageList.append(article);
+        }
+      }catch(error){inboxStatus.textContent=error.message||'Inbox abhi nahi khul saka.';}
+    }
+    async function markRead(id){
+      inboxStatus.textContent='Saving…';
+      try{const response=await fetch('../api/inbox.php',{method:'POST',headers:{Authorization:`Bearer ${inboxPassword}`,'Content-Type':'application/json'},body:JSON.stringify({action:'mark_read',id})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.message||'Save nahi hua.');await loadMessages();}
+      catch(error){inboxStatus.textContent=error.message||'Save nahi hua.';}
+    }
+    loginForm.addEventListener('submit',async event=>{event.preventDefault();inboxPassword=document.querySelector('#password').value;document.querySelector('#password').value='';loginStatus.textContent='Password check ho raha hai…';await loadMessages();});
+    document.querySelector('#logout').addEventListener('click',()=>{inboxPassword='';inboxCard.hidden=true;loginCard.hidden=false;loginStatus.textContent='Inbox lock kar diya.';});
+  </script>
+</body>
+</html>
