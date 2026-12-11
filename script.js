@@ -271,8 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const run = () => {
       const frame = workspace.querySelector('.practice-preview');
       const safeHtml = editors.html.value;
-      const safeCss = editors.css.value.replace(/<\\/style/gi, '<\\\\/style');
-      const safeJs = editors.js.value.replace(/<\\/script/gi, '<\\\\/script');
+      const safeCss = editors.css.value.split('</style').join('<' + '\\' + '/style');
+      const safeJs = editors.js.value.split('</script').join('<' + '\\' + '/script');
       frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:16px;color:#172536}'+safeCss+'</style></head><body>'+safeHtml+'<script>'+safeJs+'</script></body></html>';
       workspace.querySelector('.practice-preview-status').textContent = 'Preview updated';
     };
