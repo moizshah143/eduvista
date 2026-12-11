@@ -124,3 +124,29 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .reference-heading{align-items:flex-start;flex-direction:column}.reference-results{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Lesson-specific coding practice workspace */
+.lesson-practice{margin:30px 0 36px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.practice-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.practice-eyebrow{display:block;color:#526b89;font-size:10px;font-weight:800;letter-spacing:.12em}
+.practice-heading h3{margin:7px 0 5px;color:var(--ink);font:800 24px/1.2 var(--display)}
+.practice-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.practice-level{padding:6px 9px;border-radius:6px;background:#edf3fa;color:#36577d;font-size:10px;font-weight:800;letter-spacing:.08em}
+.practice-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;min-width:0}
+.practice-editor-panel,.practice-preview-panel{min-width:0;overflow:hidden;border:1px solid #26384e;border-radius:10px;background:#101c2b}
+.practice-tabs{display:flex;gap:4px;padding:9px 10px 0;background:#172638}
+.practice-tab{padding:9px 12px;border:0;border-radius:6px 6px 0 0;background:transparent;color:#b8c6d8;font-size:11px;font-weight:700;cursor:pointer}
+.practice-tab.active{background:#101c2b;color:#fff}
+.practice-editor-label{display:block;padding:10px 14px 5px;color:#a9bdd5;font:11px var(--sans)}
+.practice-code{display:block;width:100%;height:260px;min-height:190px;resize:vertical;padding:12px 14px;border:0;border-top:1px solid #26384e;outline:none;background:#101c2b;color:#e4edf7;font:13px/1.7 'DM Mono',monospace;tab-size:2;white-space:pre;overflow:auto}
+.practice-code:focus{box-shadow:inset 0 0 0 2px #5c8bc8}
+.practice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 12px;border-top:1px solid #26384e}
+.practice-run,.practice-reset{padding:9px 12px;border:1px solid #476487;border-radius:7px;background:#2456a6;color:white;font-size:11px;font-weight:700;cursor:pointer}
+.practice-reset{background:transparent;color:#d8e4f2;border-color:#53657a}
+.practice-save-status{margin-left:auto;color:#9fb0c5;font-size:10px}
+.practice-preview-head{display:flex;align-items:center;justify-content:space-between;padding:14px;background:#172638;color:#dce7f4;font-size:10px;font-weight:800;letter-spacing:.08em}
+.practice-preview-status{color:#a9c8f0;font-weight:500;letter-spacing:0}
+.practice-preview{display:block;width:100%;height:326px;border:0;background:#fff}
+.practice-note{margin:12px 0 0;color:#66778b;font-size:11px;line-height:1.65}
+.practice-note strong{color:#344963}
+@media(max-width:760px){.lesson-practice{padding:15px;margin-block:24px}.practice-workspace{grid-template-columns:1fr}.practice-code{height:220px}.practice-preview{height:270px}.practice-heading h3{font-size:21px}}
