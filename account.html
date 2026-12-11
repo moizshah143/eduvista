@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ur-Latn-PK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create an EDUVISTA student account or sign in to save your learning progress.">
+<title>Student Account | EDUVISTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="professional.css"><link rel="stylesheet" href="auth.css">
+<script type="module" src="auth.js"></script>
+</head>
+<body data-page="account">
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark">E</span><span>EDU<span class="brand-accent">VISTA</span><small>LEARN. BUILD. GROW.</small></span></a><nav class="nav-links"><a href="/">Home</a><a href="/courses">Courses</a><a href="/lessons">Lessons</a><a class="nav-cta" href="account.html">Student account <span>↗</span></a></nav></header>
+<main class="auth-shell">
+<section class="auth-intro"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Learn it.<br><span class="outline-word">Track it.</span></h1><p>Apna account banao taake completed lessons aur quiz results tumhare dashboard mein save ho sakein.</p><div class="auth-points"><span>01 · Apna progress save karo</span><span>02 · Lessons complete mark karo</span><span>03 · Quiz attempts dekho</span></div></section>
+<section class="auth-card" aria-labelledby="account-title">
+<div class="auth-card-top"><span class="eyebrow">STUDENT ACCESS</span><span class="secure-label">PRIVATE BY DEFAULT</span></div>
+<h2 id="account-title">Welcome to EDUVISTA</h2>
+<div class="auth-tabs" role="tablist" aria-label="Account action"><button class="active" type="button" role="tab" aria-selected="true" data-account-tab="login">Login</button><button type="button" role="tab" aria-selected="false" data-account-tab="signup">Create account</button></div>
+<div data-account-panel="login">
+<form id="login-form" class="auth-form">
+<label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password">
+<button class="auth-submit" type="submit">Login to dashboard <span>→</span></button>
+</form>
+</div>
+<div data-account-panel="signup" hidden>
+<form id="signup-form" class="auth-form">
+<label for="display-name">Display name</label><input id="display-name" type="text" autocomplete="name" maxlength="60" required placeholder="What should we call you?">
+<label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="signup-password">Create password</label><input id="signup-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+<p class="auth-hint">Email verification may be required before your first login.</p>
+<button class="auth-submit" type="submit">Create student account <span>→</span></button>
+</form>
+</div>
+<p id="account-message" class="auth-message" role="status" aria-live="polite"></p>
+<p class="privacy-note">Apna password kisi ke saath share mat karo. EDUVISTA tumhara password apne database mein plain text ki form mein store nahi karta; authentication Supabase handle karta hai.</p>
+</section>
+</main>
+<footer class="auth-footer"><a href="/">← Back to EDUVISTA</a><span>Learn at your own pace.</span></footer>
+</body></html>
