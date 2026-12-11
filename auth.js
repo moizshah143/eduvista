@@ -184,10 +184,15 @@ document.querySelectorAll(".lesson-article, .topic-lesson").forEach(lesson => {
 document.addEventListener("click", async event => {
   const option = event.target.closest(".quiz-options button[data-correct]");
   if (!option) return;
+  const quiz = option.closest(".quiz-card");
+  if (quiz?.dataset.resultSaved === "true" || quiz?.dataset.resultSaving === "true") return;
+  if (quiz) quiz.dataset.resultSaving = "true";
   try {
     const session = await getSession();
-    if (!session) return;
-    const quiz = option.closest(".quiz-card");
+    if (!session) {
+      if (quiz) delete quiz.dataset.resultSaving;
+      return;
+    }
     const slug = quiz?.querySelector("h3")?.textContent.trim().toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "lesson-quick-check";
     const { error } = await supabase.from("quiz_results").insert({
@@ -196,8 +201,13 @@ document.addEventListener("click", async event => {
       score: option.dataset.correct === "true" ? 1 : 0,
       total_questions: 1
     });
-    if (error) console.warn("Quiz result was not saved:", error.message);
+    if (error) throw error;
+    if (quiz) {
+      quiz.dataset.resultSaved = "true";
+      delete quiz.dataset.resultSaving;
+    }
   } catch (error) {
+    if (quiz) delete quiz.dataset.resultSaving;
     console.warn("Quiz result was not saved:", error.message);
   }
 });
