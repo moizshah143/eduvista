@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ur-Latn-PK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your private EDUVISTA student learning dashboard.">
+<title>Student Dashboard | EDUVISTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="professional.css"><link rel="stylesheet" href="auth.css">
+<script type="module" src="auth.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark">E</span><span>EDU<span class="brand-accent">VISTA</span><small>LEARN. BUILD. GROW.</small></span></a><nav class="nav-links"><a href="/">Home</a><a href="/lessons">Lessons</a><a class="nav-cta" href="dashboard.html">Dashboard <span>↗</span></a></nav></header>
+<main id="student-dashboard" class="dashboard-shell">
+<div class="dashboard-heading"><div><div class="eyebrow">YOUR STUDENT SPACE</div><h1>Welcome back, <span id="student-name">Student</span>.</h1><p id="student-email"></p></div><button id="signout-button" class="signout-button" type="button">Sign out</button></div>
+<p id="dashboard-message" class="auth-message" role="status"></p>
+<section class="dashboard-stats"><article><span>LESSONS COMPLETED</span><strong id="completed-count">0</strong><p>Har completed lesson yahan count hota hai.</p></article><article><span>YOUR NEXT STEP</span><strong>Keep learning</strong><p><a href="lessons.html">Continue to lessons →</a></p></article></section>
+<section class="dashboard-panel"><div class="eyebrow">RECENT ACTIVITY</div><h2>Recent quiz results</h2><div id="recent-results"><p class="dashboard-empty">Loading your activity…</p></div></section>
+<section class="dashboard-next"><h2>Ready for the next lesson?</h2><p>Lesson complete karo, quick checks try karo aur apna progress build karo.</p><a class="auth-submit dashboard-link" href="lessons.html">Open learning map <span>→</span></a></section>
+</main>
+<footer class="auth-footer"><a href="/">← Back to EDUVISTA</a><span>Your progress is private to your account.</span></footer>
+</body></html>
