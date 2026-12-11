@@ -1,11 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
+
   if (menuButton && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    };
+
     menuButton.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(isOpen));
       menuButton.textContent = isOpen ? '×' : '☰';
+    });
+
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) closeMenu();
     });
   }
 
@@ -13,16 +28,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const courseTiles = [...document.querySelectorAll('.course-tile')];
   if (filterButtons.length && courseTiles.length) {
     filterButtons.forEach((button) => button.addEventListener('click', () => {
-      filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+      filterButtons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+
       const filter = button.dataset.filter;
       courseTiles.forEach((tile) => {
         tile.hidden = filter !== 'all' && tile.dataset.category !== filter;
       });
       document.querySelectorAll('.course-group').forEach((group) => {
-        const visibleTiles = [...group.querySelectorAll('.course-tile')].some((tile) => !tile.hidden);
-        group.hidden = !visibleTiles;
+        group.hidden = ![...group.querySelectorAll('.course-tile')].some((tile) => !tile.hidden);
       });
     }));
+    filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
   }
 
   const examples = {
@@ -36,9 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     css: {
       filename: 'style.css',
-      code: 'h1 {\n  color: #7759f5;\n  font-size: 28px;\n}\nbutton { border-radius: 8px; }',
+      code: 'h1 {\n  color: #2456a6;\n  font-size: 28px;\n}\nbutton { border-radius: 8px; }',
       tip: 'CSS changes how HTML looks: colour, size and spacing.',
-      title: 'Scorecard colors',
+      title: 'Scorecard styles',
       copy: 'CSS makes the score easy to read.',
       button: 'Nice style',
       styled: true
@@ -69,14 +89,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!example || !codeBlock) return;
     selectedExample = key;
     codeBlock.textContent = example.code;
-    filename.textContent = example.filename;
-    tip.textContent = example.tip;
-    previewTitle.textContent = example.title;
-    previewCopy.textContent = example.copy;
-    previewButton.firstChild.textContent = `${example.button} `;
-    previewCard.classList.toggle('styled-preview', Boolean(example.styled));
-    previewButton.classList.toggle('interactive-preview', Boolean(example.interactive));
-    tabs.forEach((tab) => tab.classList.toggle('selected', tab.dataset.example === key));
+    if (filename) filename.textContent = example.filename;
+    if (tip) tip.textContent = example.tip;
+    if (previewTitle) previewTitle.textContent = example.title;
+    if (previewCopy) previewCopy.textContent = example.copy;
+    if (previewButton) previewButton.firstChild.textContent = `${example.button} `;
+    previewCard?.classList.toggle('styled-preview', Boolean(example.styled));
+    previewButton?.classList.toggle('interactive-preview', Boolean(example.interactive));
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.example === key;
+      tab.classList.toggle('selected', selected);
+      tab.setAttribute('aria-pressed', String(selected));
+    });
   }
 
   if (tabs.length) {
@@ -86,13 +110,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#reset-demo')?.addEventListener('click', () => showExample('html'));
 
   document.querySelectorAll('.answer-toggle').forEach((button) => {
+    const answer = document.getElementById(button.dataset.target);
+    if (answer) button.setAttribute('aria-expanded', String(!answer.hidden));
     button.addEventListener('click', () => {
-      const answer = document.getElementById(button.dataset.target);
-      if (!answer) return;
-      const opening = answer.hidden;
-      answer.hidden = !opening;
+      const target = document.getElementById(button.dataset.target);
+      if (!target) return;
+      const opening = target.hidden;
+      target.hidden = !opening;
       button.setAttribute('aria-expanded', String(opening));
-      button.lastElementChild.textContent = opening ? '−' : '＋';
+      const indicator = button.lastElementChild;
+      if (indicator) indicator.textContent = opening ? '−' : '＋';
     });
   });
 
@@ -100,25 +127,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const feedback = options.parentElement.querySelector('.quiz-feedback');
     options.querySelectorAll('button').forEach((button) => {
       button.addEventListener('click', () => {
-        options.querySelectorAll('button').forEach((item) => item.classList.remove('correct', 'incorrect'));
+        options.querySelectorAll('button').forEach((item) => {
+          item.classList.remove('correct', 'incorrect');
+          item.removeAttribute('aria-current');
+        });
         const correct = button.dataset.correct === 'true';
         button.classList.add(correct ? 'correct' : 'incorrect');
-        if (feedback) feedback.textContent = correct ? 'Bilkul sahi! Theek jawab — p tag paragraph ke liye hota hai.' : 'Dobara socho: kaunsa tag text ke paragraph ke liye hota hai?';
+        button.setAttribute('aria-current', 'true');
+        if (feedback) {
+          const explanation = button.dataset.explanation;
+          feedback.textContent = explanation || (correct
+            ? 'Bilkul sahi! Tumne durust jawab chuna.'
+            : 'Abhi yeh jawab durust nahi. Sawal aur lesson ka example dobara dekho, phir koshish karo.');
+          feedback.classList.toggle('is-correct', correct);
+          feedback.classList.toggle('is-incorrect', !correct);
+        }
       });
     });
   });
 
   const demoButton = document.querySelector('#demo-button');
   if (demoButton) demoButton.addEventListener('click', () => {
-    demoButton.innerHTML = 'Run add ho gaya! <span>✦</span>'; 
-    demoButton.style.background = '#d5f76a';
-    demoButton.style.color = '#20213a';
+    demoButton.textContent = 'Run add ho gaya!';
+    demoButton.setAttribute('aria-live', 'polite');
   });
 
   previewButton?.addEventListener('click', () => {
+    if (!previewCopy || !previewTitle) return;
     if (selectedExample === 'js') {
       previewCopy.textContent = '83/3 — over 12. Ek run add hua!';
-      previewTitle.textContent = 'Score update! ✦';
+      previewTitle.textContent = 'Score update!';
     } else {
       previewCopy.textContent = 'Great—tumne apna pehla example chala liya.';
     }
