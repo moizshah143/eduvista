@@ -150,3 +150,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .practice-note{margin:12px 0 0;color:#66778b;font-size:11px;line-height:1.65}
 .practice-note strong{color:#344963}
 @media(max-width:760px){.lesson-practice{padding:15px;margin-block:24px}.practice-workspace{grid-template-columns:1fr}.practice-code{height:220px}.practice-preview{height:270px}.practice-heading h3{font-size:21px}}
+
+/* Structured lesson objectives and practical checkpoints */
+.lesson-outcomes{margin:24px 0;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;background:#f5f8fc}
+.outcomes-label{color:#526b89;font-size:10px;font-weight:800;letter-spacing:.12em}
+.lesson-outcomes h3{margin:7px 0 12px;color:var(--ink);font:800 20px/1.3 var(--display)}
+.lesson-outcomes ul{display:grid;gap:8px;margin:0;padding-left:20px;color:#43556b;font-size:13px;line-height:1.7}
+.lesson-outcomes li::marker{color:var(--blue)}
+.outcomes-task{margin-top:16px;padding:13px 15px;border:1px solid #d9e3ef;border-radius:8px;background:#fff}
+.outcomes-task strong{color:var(--blue);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.outcomes-task p{margin:5px 0 0;color:#43556b;font-size:13px;line-height:1.7}
