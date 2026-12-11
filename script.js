@@ -237,6 +237,23 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
       <p class="practice-note"><strong>Note:</strong> Your draft is saved in this browser. PHP and MySQL need a server/database, so they are not executed in this front-end preview.</p>`;
+    const lessonLearning = {
+      html: { goals: ['Page structure aur basic HTML tags samajhna', 'Headings, paragraphs aur buttons ka farq pehchanna', 'Opening aur closing tags sahi likhna'], task: 'Ek mini introduction page banao jismein apna title, ek paragraph aur ek button ho.' },
+      css: { goals: ['CSS selector, property aur value samajhna', 'Text colour, background aur spacing change karna', 'Ek simple card ko readable banana'], task: 'Profile card ka background, heading colour aur button style apni pasand se change karo.' },
+      javascript: { goals: ['let variable mein value rakhna', 'Click event handle karna', 'DOM text ko JavaScript se update karna'], task: 'Score ko 82 se start karo aur button click par har baar 1 run add karo.' },
+      bootstrap: { goals: ['Container, row aur column ka role samajhna', 'Bootstrap-style card structure banana', 'Layout ko small screens ke liye flexible rakhna'], task: 'Ek course card banao jismein course title, short description aur button ho.' },
+      jquery: { goals: ['jQuery selector ka idea samajhna', 'Click event ka pattern pehchanna', 'Element ka text update karna'], task: 'Button click hone par score text ko 82/3 se 83/3 mein badlo. Preview mein plain JavaScript equivalent diya hai; lesson ka jQuery syntax alag se samjho.' },
+      tailwind: { goals: ['Utility-first CSS ka concept samajhna', 'Background, text, padding aur radius utilities pehchanna', 'Classes combine karke component style karna'], task: 'Card ka background, padding aur corner radius change karke apna version banao.' },
+      php: { goals: ['PHP opening aur closing tags pehchanna', 'Variable aur echo ka use samajhna', 'PHP server-side language hai yeh samajhna'], task: 'Lesson ke example ko apne variable name aur message ke saath dobara likho. Is browser preview mein PHP execute nahi hota.' },
+      mysql: { goals: ['Table, column aur row ka farq samajhna', 'SELECT query ka basic structure parhna', 'Database query aur browser preview ka farq samajhna'], task: 'Students table se name aur course columns select karne ki SQL query likho. Is browser preview mein database query execute nahi hoti.' }
+    };
+    const learning = lessonLearning[lessonId];
+    if (learning && !lesson.querySelector('.lesson-outcomes')) {
+      const outcomes = document.createElement('section');
+      outcomes.className = 'lesson-outcomes';
+      outcomes.innerHTML = '<span class="outcomes-label">LESSON CHECKPOINT</span><h3>Is lesson ke baad tum kya kar paoge?</h3><ul>' + learning.goals.map(goal => '<li>' + goal + '</li>').join('') + '</ul><div class="outcomes-task"><strong>Practical task</strong><p>' + learning.task + '</p></div>';
+      workspace.before(outcomes);
+    }
     lesson.append(workspace);
 
     const editors = Object.fromEntries([...workspace.querySelectorAll('[data-code]')].map(el => [el.dataset.code, el]));
