@@ -53,11 +53,11 @@ if (signupForm) signupForm.addEventListener("submit", async event => {
   const email = $("#signup-email").value.trim();
   const password = $("#signup-password").value;
   if (!displayName || !email || password.length < 8) {
-    message(accountMessage, "Naam, valid email aur kam az kam 8 characters ka password enter karo.", "error");
+    message(accountMessage, "Enter your name, a valid email address and a password with at least 8 characters.", "error");
     return;
   }
   submit.disabled = true;
-  message(accountMessage, "Account create ho raha hai…");
+  message(accountMessage, "Creating your account…");
   try {
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -68,11 +68,11 @@ if (signupForm) signupForm.addEventListener("submit", async event => {
     if (data.session) {
       window.location.assign("dashboard.html");
     } else {
-      message(accountMessage, "Signup request ho gayi. Email inbox check karo aur verification ke baad login karo.", "success");
+      message(accountMessage, "Your sign-up request was received. Check your inbox and sign in after email verification.", "success");
       signupForm.reset();
     }
   } catch (error) {
-    message(accountMessage, error.message || "Account create nahi ho saka. Dobara try karo.", "error");
+    message(accountMessage, error.message || "Your account could not be created. Please try again.", "error");
   } finally {
     submit.disabled = false;
   }
@@ -83,7 +83,7 @@ if (loginForm) loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   const submit = loginForm.querySelector('button[type="submit"]');
   submit.disabled = true;
-  message(accountMessage, "Login ho raha hai…");
+  message(accountMessage, "Signing in…");
   try {
     const { error } = await supabase.auth.signInWithPassword({
       email: $("#login-email").value.trim(),
@@ -92,7 +92,7 @@ if (loginForm) loginForm.addEventListener("submit", async event => {
     if (error) throw error;
     window.location.assign("dashboard.html");
   } catch (error) {
-    message(accountMessage, error.message || "Login nahi ho saka. Details check karo.", "error");
+    message(accountMessage, error.message || "Sign-in failed. Check your details and try again.", "error");
   } finally {
     submit.disabled = false;
   }
@@ -121,7 +121,7 @@ if (dashboard) {
       $("#completed-count").textContent = String(completedCount || 0);
       const list = $("#recent-results");
       if (!recentResults?.length) {
-        list.innerHTML = '<p class="dashboard-empty">Abhi quiz attempt save nahi hua. Lesson par jao aur quick check try karo.</p>';
+        list.innerHTML = '<p class="dashboard-empty">No quiz attempts have been saved yet. Open a lesson and try a quick check.</p>';
       } else {
         list.replaceChildren(...recentResults.map(result => {
           const item = document.createElement("div");
@@ -135,7 +135,7 @@ if (dashboard) {
         }));
       }
     } catch (error) {
-      message($("#dashboard-message"), error.message || "Dashboard load nahi ho saka.", "error");
+      message($("#dashboard-message"), error.message || "The dashboard could not be loaded.", "error");
     }
   })();
 
