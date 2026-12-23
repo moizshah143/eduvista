@@ -160,3 +160,37 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .outcomes-task{margin-top:16px;padding:13px 15px;border:1px solid #d9e3ef;border-radius:8px;background:#fff}
 .outcomes-task strong{color:var(--blue);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
 .outcomes-task p{margin:5px 0 0;color:#43556b;font-size:13px;line-height:1.7}
+
+
+/* EDUVISTA 2.0 — approved charcoal / sage dark theme */
+:root{
+ --ink:#ECDFCC;--paper:#1E201E;--white:#3C3D37;--blue:#697565;--blue-dark:#596653;
+ --coral:#697565;--sun:#3C3D37;--mint:#3C3D37;--violet:#3C3D37;
+ --muted:#c5c1b5;--line:#55584f;--soft:#30322e;--shadow:0 14px 36px rgba(0,0,0,.24);
+}
+html,body{background:#1E201E!important;color:#ECDFCC!important}
+body{background-image:none!important}
+.site-header{background:rgba(30,32,30,.96)!important;border-color:#4c5047!important;box-shadow:0 4px 20px #0005!important}
+.brand,.brand small,.nav-links>a:not(.nav-cta){color:#ECDFCC!important}
+.brand-mark,.nav-cta,.button,.button-lime,.button-dark,.auth-submit{background:#697565!important;color:#fff!important;border-color:#84917e!important}
+.brand-accent,.hero .outline-word,.page-hero .outline-word,.reference-heading h2 span{color:#aab6a3!important}
+.menu-toggle{background:#3C3D37!important;color:#ECDFCC!important;border-color:#697565!important}
+.eyebrow,.level-tag,.lesson-level,.project-number,.quiz-badge{color:#b8c2b0!important}
+.hero h1,.page-hero h1,.section-heading h2,.path-heading h2,.values-section h2,.course-deep-dive h2,.reference-heading h2,.lesson-article h2,.lesson-article h3,.course-lesson-grid h3,.path-card h3,.course-tile h3,.project-info h2,.topic-lesson h3,.contact-card-main h2,.about-quote h2{color:#ECDFCC!important}
+.hero-lede,.page-hero>p,.section-heading>p,.path-card p,.course-tile p,.project-info p,.about-copy p,.faq-grid p,.lesson-intro,.body-copy,.concept-card p,.topic-lesson p,.topic-lesson li,.contact-card-main p,.side-card p,.line-explain{color:#c5c1b5!important}
+.muted-heading,.tile-meta,.project-tags,.path-card .path-bottom{color:#b6b5aa!important}
+.hero-art:before,.hero-window,.playground,.path-card,.course-tile,.project-card,.contact-card,.side-card,.faq-grid article,.topic-lesson,.reference-card,.about-quote,.bottom-cta,.build-banner,.lesson-sidebar,.reference-tools,.values-grid article,.contact-card-main{background:#3C3D37!important;border-color:#55584f!important;box-shadow:var(--shadow)!important}
+.path-section,.reference-section,.ticker{background:#292b27!important;border-color:#4c5047!important;color:#ECDFCC!important}
+.build-banner{background:#3C3D37!important}
+.window-top,.editor-top,.result-top,.window-preview,.result-paper{background:#292b27!important;color:#ECDFCC!important;border-color:#55584f!important}
+.window-preview h3,.result-paper h3,.result-paper p{color:#ECDFCC!important}
+.concept-card,.mini-challenge,.quiz-card,.answer-panel,.topic-note,.reference-card,.reference-detail{background:#30322e!important;border-color:#55584f!important;color:#ECDFCC!important}
+.sidebar-link{color:#d8d2c5!important}.sidebar-link.current,.sidebar-link:hover{background:#50594b!important;color:#fff!important}
+.filter-chip,.reference-chip,.quiz-options button,.answer-toggle{background:#30322e!important;color:#ECDFCC!important;border-color:#697565!important}
+.filter-chip.active,.filter-chip:hover,.reference-chip.active,.reference-chip:hover{background:#697565!important;color:#fff!important}
+input,textarea,select,.practice-code{background:#242622!important;color:#ECDFCC!important;border-color:#697565!important}
+.site-footer{background:#171916!important;color:#ECDFCC!important;border-top:1px solid #4c5047!important}
+.site-footer p,.footer-bottom{color:#c5c1b5!important}
+a{color:#c2cfb8}a:hover{color:#ECDFCC}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #aab6a3!important;outline-offset:3px!important}
+@media(max-width:700px){.nav-links{background:#252723!important;border-color:#55584f!important}.nav-links>a:not(.nav-cta){color:#ECDFCC!important}}
