@@ -137,8 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (feedback) {
           const explanation = button.dataset.explanation;
           feedback.textContent = explanation || (correct
-            ? 'Bilkul sahi! Tumne durust jawab chuna.'
-            : 'Abhi yeh jawab durust nahi. Sawal aur lesson ka example dobara dekho, phir koshish karo.');
+            ? 'Correct! You selected the right answer.'
+            : 'That is not correct yet. Review the question and lesson example, then try again.');
           feedback.classList.toggle('is-correct', correct);
           feedback.classList.toggle('is-incorrect', !correct);
         }
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       previewCopy.textContent = '83/3 — over 12. Ek run add hua!';
       previewTitle.textContent = 'Score update!';
     } else {
-      previewCopy.textContent = 'Great—tumne apna pehla example chala liya.';
+      previewCopy.textContent = 'Great—you have run your first example.';
     }
   });
 
