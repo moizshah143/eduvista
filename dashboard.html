@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur-Latn-PK">
+<html lang="ur">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Your private EDUVISTA student learning dashboard.">
@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="professional.css"><link rel="stylesheet" href="auth.css">
 <script type="module" src="auth.js"></script>
-</head>
+<link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script></head>
 <body>
-<header class="site-header"><a class="brand" href="/"><span class="brand-mark">E</span><span>EDU<span class="brand-accent">VISTA</span><small>LEARN. BUILD. GROW.</small></span></a><nav class="nav-links"><a href="/">Home</a><a href="/lessons">Lessons</a><a class="nav-cta" href="dashboard.html">Dashboard <span>↗</span></a><a href="typing.html">Typing practice</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><span class="brand-mark">E</span><span>EDU<span class="brand-accent">VISTA</span><small>LEARN. BUILD. GROW.</small></span></a><nav class="nav-links"><a href="/">Home</a><a href="/lessons">Lessons</a><a class="nav-cta" href="dashboard.html">Dashboard <span>↗</span></a><a href="typing.html">Typing practice</a><a href="coding-lab.html">Coding Lab</a><button class="theme-toggle" type="button" data-theme-toggle>☀ Light mode</button></nav></header>
 <main id="student-dashboard" class="dashboard-shell">
 <div class="dashboard-heading"><div><div class="eyebrow">YOUR STUDENT SPACE</div><h1>Welcome back, <span id="student-name">Student</span>.</h1><p id="student-email"></p></div><button id="signout-button" class="signout-button" type="button">Sign out</button></div>
 <p id="dashboard-message" class="auth-message" role="status"></p>
