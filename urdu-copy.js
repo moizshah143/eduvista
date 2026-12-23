@@ -1,8 +1,34 @@
 (() => {
-const copy = new Map([
-['Code ko ratta nahi.','کوڈ رٹنا نہیں۔'],['samajh ke likho.','سمجھ کر لکھیں۔'],['SAMJH KE SEEKHO · CODE KO APNAO','سمجھ کر سیکھیں · کوڈ کو اپنائیں'],['HTML ka har tag. CSS ke har style ka asar. JavaScript ke har action ka reason. Roman Urdu mein samjho, phir khud bana kar dekho.','HTML کے ہر tag، CSS کے ہر style اور JavaScript کے ہر action کی وجہ سمجھیں، پھر خود بنا کر دیکھیں۔'],['Aaj samjho.','آج سمجھیں۔'],['Kal khud banao.','کل خود بنائیں۔'],['Code ko samjho. Apne haath se banao.','کوڈ کو سمجھیں۔ اپنے ہاتھ سے بنائیں۔'],['Har technology ko asaan steps mein seekho. Pehle samjho, phir code likho, phir apna project banao.','ہر technology کو آسان مراحل میں سیکھیں۔ پہلے سمجھیں، پھر code لکھیں اور اپنا project بنائیں۔'],['Page par headings, paragraphs, links, images aur forms lagana seekho. Har tag ka kaam aur sahi istemal samjho.','صفحے پر headings، paragraphs، links، images اور forms لگانا سیکھیں۔ ہر tag کا کام اور درست استعمال سمجھیں۔'],['Rang, fonts, spacing aur layout. Har property ko dekh kar samjho ke page kaunsa hissa badalta hai.','رنگ، fonts، spacing اور layout سیکھیں۔ ہر property سے سمجھیں کہ صفحے کا کون سا حصہ بدلتا ہے۔'],['Buttons, choices aur page ke responses. Variables, functions aur events ko chhote examples se samjho.','Buttons، choices اور صفحے کے ردِعمل کو سمجھیں۔ Variables، functions اور events کی مشق کریں۔'],['Ready-made layout aur components ko samjho, phir apni zaroorat ke mutabiq badlo.','تیار شدہ layout اور components کو سمجھیں، پھر اپنی ضرورت کے مطابق تبدیل کریں۔'],['Web page ke elements dhoondhna aur un par simple actions lagana seekho.','Web page کے elements تلاش کرنا اور ان پر سادہ actions لگانا سیکھیں۔'],['Chhotay projects banao. Har project ek naya concept practice karne ka mauqa hai—koi perfect result zaroori nahi.','چھوٹے projects بنائیں۔ ہر project ایک نئے concept کی مشق کا موقع ہے؛ نتیجہ بالکل perfect ہونا ضروری نہیں۔'],['EDUVISTA ka maqsad hai web development ko itna clear banana ke beginner bhi har line ka matlab samajh sake—sirf copy na kare.','EDUVISTA کا مقصد web development کو اتنا آسان بنانا ہے کہ نیا سیکھنے والا بھی code کی ہر line کا مطلب سمجھ سکے، صرف نقل نہ کرے۔'],['Ek naya concept pehle seedhi zaban mein samjhaenge. Phir code dikhayenge. Har line ke baad ruk kar batayenge ke woh kya karti hai aur kyun likhi gayi hai.','ہر نیا concept پہلے سادہ زبان میں سمجھایا جائے گا۔ پھر code دکھایا جائے گا اور ہر line کا مقصد بتایا جائے گا۔'],['Uske baad chhoti practice hogi, phir ek project jahan learner apni choice se cheezen badal sake.','اس کے بعد مختصر مشق اور ایک project ہوگا جس میں سیکھنے والا اپنی مرضی سے تبدیلیاں کر سکے گا۔'],['Chalo, pehla lesson karte hain.','آئیے، پہلا lesson شروع کرتے ہیں۔'],['HTML se shuru karo—ek tag, ek nayi samajh.','HTML سے آغاز کریں—ایک tag، ایک نئی سمجھ۔'],['Pehle sahi type karna seekho, phir speed behtar hoti jayegi.','پہلے درست typing کی مشق کریں، پھر رفتار بہتر ہوتی جائے گی۔']
+const phrases = new Map([
+["Code ko ratta nahi.","کوڈ رٹنا نہیں۔"],["samajh ke likho.","سمجھ کر لکھیں۔"],
+["SAMJH KE SEEKHO · CODE KO APNAO","سمجھ کر سیکھیں · کوڈ کو اپنائیں"],
+["Aaj samjho.","آج سمجھیں۔"],["Kal khud banao.","کل خود بنائیں۔"],
+["Code ko samjho. Apne haath se banao.","کوڈ کو سمجھیں اور خود بنائیں۔"],
+["Har line par socho.","ہر لائن پر غور کریں۔"],
+["Aur gehrai se samjho","مزید تفصیل سے سمجھیں"],
+["Yeh kya nahi karta","یہ کیا نہیں کرتا"],["Isay kyon seekhna hai","اسے کیوں سیکھنا ہے"],["Tumhari practice","آپ کی مشق"],
+["Match nahi mila. Search chhota karo ya doosri zaban chuno.","کوئی نتیجہ نہیں ملا۔ تلاش کے الفاظ مختصر کریں یا دوسری زبان منتخب کریں۔"],
+["Roz thori practice karo aur apni typing par bharosa rakho. Pehle sahi type karna seekho, phir speed behtar hoti jayegi.","روزانہ تھوڑی مشق کریں۔ پہلے درست typing پر توجہ دیں، پھر رفتار بہتر ہوتی جائے گی۔"],
+["Aaj ka chhota step kal bari improvement ban sakta hai. Aaram se type karo aur har ghalti se seekho.","آج کا چھوٹا قدم کل بڑی بہتری بن سکتا ہے۔ اطمینان سے typing کریں اور ہر غلطی سے سیکھیں۔"],
+["Code likhne ke liye typing ke saath focus bhi zaroori hai. Apna waqt lo aur musalsal practice jari rakho.","Code لکھنے کے لیے typing کے ساتھ توجہ بھی ضروری ہے۔ اپنا وقت لیں اور مسلسل مشق جاری رکھیں۔"]
 ]);
-const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
-nodes.forEach(node=>{const raw=node.nodeValue,trim=raw.trim();if(copy.has(trim)){node.nodeValue=raw.replace(trim,copy.get(trim));node.parentElement?.setAttribute('lang','ur');node.parentElement?.setAttribute('dir','rtl')}});
-document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(meta=>{const value=meta.content;if(value.includes('Roman Urdu'))meta.content='اردو میں web development سیکھیں، code لکھیں اور اپنے projects بنائیں۔'});
+const words = new Map(Object.entries({
+"samjho":"سمجھیں","samajh":"سمجھ","seekho":"سیکھیں","seekhna":"سیکھنا","sikho":"سیکھیں","karo":"کریں","banao":"بنائیں","dekho":"دیکھیں","likho":"لکھیں","rakho":"رکھیں","chuno":"چنیں","shuru":"شروع","shuruat":"آغاز","pehle":"پہلے","phir":"پھر","baad":"بعد","agar":"اگر","jab":"جب","kyon":"کیوں","kya":"کیا","kaise":"کیسے","kahan":"کہاں","hai":"ہے","hain":"ہیں","tha":"تھا","thi":"تھی","hota":"ہوتا","hoti":"ہوتی","hote":"ہوتے","karna":"کرنا","karne":"کرنے","mein":"میں","me":"میں","par":"پر","se":"سے","ko":"کو","ka":"کا","ki":"کی","ke":"کے","aur":"اور","ya":"یا","bhi":"بھی","sirf":"صرف","apna":"اپنا","apni":"اپنی","apne":"اپنے","tum":"آپ","tumhari":"آپ کی","tumhare":"آپ کے","hum":"ہم","yeh":"یہ","ye":"یہ","woh":"وہ","is":"اس","us":"اس","ek":"ایک","do":"دو","teen":"تین","sab":"سب","har":"ہر","chhota":"چھوٹا","chhotay":"چھوٹے","bara":"بڑا","bari":"بڑی","asaan":"آسان","asani":"آسانی","rang":"رنگ","jagah":"جگہ","naam":"نام","kaam":"کام","sawal":"سوال","jawab":"جواب","galti":"غلطی","ghalti":"غلطی","sahi":"درست","durust":"درست","zaroori":"ضروری","madad":"مدد","khatam":"ختم"
+}));
+const skip="script,style,code,pre,textarea,input,kbd,samp";
+function translateNode(node){
+ const parent=node.parentElement;if(!parent||parent.closest(skip))return;
+ let value=node.nodeValue;
+ for(const [from,to] of phrases)value=value.split(from).join(to);
+ value=value.replace(/\\b[A-Za-z]+\\b/g,w=>words.get(w.toLowerCase())||w);
+ if(value!==node.nodeValue){node.nodeValue=value;parent.setAttribute("lang","ur");parent.setAttribute("dir","auto");}
+}
+function translate(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(translateNode);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>translate(),{once:true});else translate();
+new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===3)translateNode(n);else if(n.nodeType===1)translate(n);}))).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll(".social-proof,.followers,.follower-count,[data-followers],#followers").forEach(el=>el.remove());
 })();
