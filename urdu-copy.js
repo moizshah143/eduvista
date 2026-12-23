@@ -20,7 +20,7 @@ function translateNode(node){
  const parent=node.parentElement;if(!parent||parent.closest(skip))return;
  let value=node.nodeValue;
  for(const [from,to] of phrases)value=value.split(from).join(to);
- value=value.replace(/\\b[A-Za-z]+\\b/g,w=>words.get(w.toLowerCase())||w);
+ value=value.replace(/\b[A-Za-z]+\b/g,w=>words.get(w.toLowerCase())||w);
  if(value!==node.nodeValue){node.nodeValue=value;parent.setAttribute("lang","ur");parent.setAttribute("dir","auto");}
 }
 function translate(root=document.body){
