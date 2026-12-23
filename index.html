@@ -24,25 +24,58 @@
 <script type="module" src="auth.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="design-system.css"><link rel="stylesheet" href="revamp.css"><link rel="stylesheet" href="eduvista-v3.css"></head>
 <body>
 <header class="site-header"><a class="brand" href="/" aria-label="EDUVISTA home"><span class="brand-mark">E</span><span>EDUVISTA<small>LEARN · BUILD · GROW</small></span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Main navigation"><a href="/" class="active" aria-current="page">Home</a><details class="nav-menu"><summary>Learn <span>⌄</span></summary><div class="nav-dropdown"><a href="/courses">Courses</a><a href="/lessons">Lessons</a><a href="/projects">Projects</a></div></details><details class="nav-menu"><summary>Practice <span>⌄</span></summary><div class="nav-dropdown"><a href="/coding-lab.html">Coding Lab</a><a href="/typing.html">Typing Practice</a></div></details><a href="/about">About</a><div class="nav-actions"><a href="/account.html">Student login</a><button class="theme-toggle" type="button" data-theme-toggle>Dark mode</button></div></nav></header>
-<main class="home-v3">
-<section class="home-hero wrap"><div class="home-copy"><div class="home-kicker"><i></i> A PRACTICAL PLACE TO LEARN WEB DEVELOPMENT</div><h1 class="home-title">Understand the code.<br><span>Build something real.</span></h1><p class="home-description">Start with the foundations, practise one concept at a time, and turn what you learn into projects. EDUVISTA gives beginners a clear path from their first HTML page to interactive websites.</p><div class="home-actions"><a class="button" href="/courses">Explore learning paths <span>→</span></a><a class="home-secondary" href="/lessons">Browse lessons <span>↗</span></a></div><div class="home-trust"><span>Beginner-friendly explanations</span><span>Hands-on practice</span><span>Learn at your pace</span></div></div>
-<div class="home-visual" aria-label="Example of a web page being built"><div class="home-visual-top"><span>YOUR FIRST WEB PROJECT</span><span class="home-visual-status">LIVE PREVIEW</span></div><div class="home-code"><div class="home-code-head"><i></i><i></i><i></i><span>index.html</span></div><pre><span class="code-blue">&lt;h1&gt;</span>Hello, world!<span class="code-blue">&lt;/h1&gt;</span>
-<span class="code-blue">&lt;p&gt;</span><span class="code-green">My first web page.</span><span class="code-blue">&lt;/p&gt;</span>
-<span class="code-blue">&lt;button&gt;</span><span class="code-yellow">Explore</span><span class="code-blue">&lt;/button&gt;</span></pre><div class="home-preview"><small>PAGE PREVIEW</small><h3>Hello, world!</h3><p>My first web page.</p><button type="button" onclick="this.textContent='You built it!'">Explore →</button></div></div><div class="home-visual-foot"><span>HTML gives the page its structure</span><span>01 / 03</span></div></div></section>
-<section class="home-section" style="background:var(--ev-panel)"><div class="wrap"><div class="home-section-head"><div><div class="eyebrow">START WITH THE FOUNDATIONS</div><h2>Choose what you want to learn.</h2></div><p>Follow a guided path or jump straight into a topic. Each course is organised to help you understand before moving forward.</p></div><div class="home-path-grid">
-<a class="home-path" href="/courses#html"><span class="home-path-icon">&lt;/&gt;</span><h3>HTML</h3><p>Build the structure of web pages with headings, links, images, tables and forms.</p><small>Explore HTML →</small></a>
-<a class="home-path" href="/courses#css"><span class="home-path-icon">CSS</span><h3>CSS</h3><p>Style your pages with colour, typography, spacing, layouts and responsive design.</p><small>Explore CSS →</small></a>
-<a class="home-path" href="/courses#javascript"><span class="home-path-icon">JS</span><h3>JavaScript</h3><p>Add interaction, respond to events and make your web pages dynamic.</p><small>Explore JavaScript →</small></a>
-<a class="home-path" href="/courses#bootstrap"><span class="home-path-icon">B</span><h3>Bootstrap</h3><p>Create responsive layouts faster with a practical component toolkit.</p><small>Explore Bootstrap →</small></a>
-<a class="home-path" href="/courses#tailwind"><span class="home-path-icon">TW</span><h3>Tailwind & jQuery</h3><p>Explore helpful tools for building and improving modern interfaces.</p><small>Explore tools →</small></a>
-<a class="home-path" href="/courses#php"><span class="home-path-icon">DB</span><h3>PHP & MySQL</h3><p>Understand server-side basics and how websites work with stored data.</p><small>Explore backend →</small></a>
-</div></div></section>
-<section class="home-section wrap"><div class="home-section-head"><div><div class="eyebrow">LEARN BY DOING</div><h2>Your learning space has room to practise.</h2></div><p>Reading is only the beginning. Use the practice tools to apply each concept and build confidence through repetition.</p></div><div class="home-tools">
-<article class="home-tool"><span class="home-tool-icon">&lt;/&gt;</span><div><h3>Coding Lab</h3><p>Write HTML, CSS and JavaScript in a dedicated workspace. Run your code and see the result in a preview.</p><a href="/coding-lab.html">Open Coding Lab →</a></div></article>
-<article class="home-tool"><span class="home-tool-icon">Aa</span><div><h3>Typing Practice</h3><p>Practise typing with focused exercises, a timer and useful speed and accuracy feedback.</p><a href="/typing.html">Start typing practice →</a></div></article>
-<article class="home-tool"><span class="home-tool-icon">✓</span><div><h3>Projects</h3><p>Turn concepts into small, achievable projects and learn how separate pieces work together.</p><a href="/projects">Explore projects →</a></div></article>
-<article class="home-tool"><span class="home-tool-icon">↗</span><div><h3>Student Dashboard</h3><p>Sign in to save completed lessons and keep an eye on your learning progress.</p><a href="/account.html">Open student account →</a></div></article>
-</div><div class="home-cta"><div><h2>Ready to build your first page?</h2><p>Start with HTML and take the next step when you're ready.</p></div><a class="button" href="/lessons#html">Start the first lesson →</a></div></section>
+<main class="home-v4">
+<section class="v4-hero">
+  <div class="v4-hero-inner wrap">
+    <div class="v4-intro">
+      <div class="v4-overline"><span></span> THE WEB, MADE UNDERSTANDABLE</div>
+      <p class="v4-edition">A practical learning space by EDUVISTA <span>— EST. FOR CURIOUS MINDS</span></p>
+      <h1>Make sense<br>of the <em>web.</em></h1>
+      <p class="v4-lede">Learn how websites are built, understand why the code works, then make something of your own. One clear step at a time.</p>
+      <div class="v4-actions"><a class="v4-primary" href="/courses">Find your starting point <span>↗</span></a><a class="v4-text-link" href="/lessons">Go straight to lessons</a></div>
+    </div>
+    <div class="v4-map" aria-label="A three-stage web development learning path">
+      <div class="v4-map-head"><span>THE LEARNING ROUTE</span><span>01 — 03</span></div>
+      <div class="v4-map-line">
+        <article class="v4-step v4-step-one"><div class="v4-step-index">01 <span>THE FOUNDATION</span></div><div class="v4-step-body"><span class="v4-step-symbol">&lt;/&gt;</span><div><h2>Give it structure.</h2><p>HTML · Content, links, forms</p></div></div><span class="v4-step-tag">START HERE</span></article>
+        <div class="v4-connector"><span></span><small>THEN MAKE IT CLEAR</small></div>
+        <article class="v4-step v4-step-two"><div class="v4-step-index">02 <span>THE VISUALS</span></div><div class="v4-step-body"><span class="v4-step-symbol">✳</span><div><h2>Shape the experience.</h2><p>CSS · Colour, layout, responsive design</p></div></div></article>
+        <div class="v4-connector"><span></span><small>THEN BRING IT TO LIFE</small></div>
+        <article class="v4-step v4-step-three"><div class="v4-step-index">03 <span>THE INTERACTION</span></div><div class="v4-step-body"><span class="v4-step-symbol">JS</span><div><h2>Make it respond.</h2><p>JavaScript · Events, logic, behaviour</p></div></div></article>
+      </div>
+      <div class="v4-map-foot"><span>UNDERSTAND → PRACTISE → BUILD</span><span>YOUR PACE. YOUR PROGRESS.</span></div>
+    </div>
+  </div>
+  <div class="v4-margin-note" aria-hidden="true">LEARN BY MAKING<br>NOT BY MEMORISING</div>
+</section>
+
+<section class="v4-manifesto">
+  <div class="wrap v4-manifesto-grid"><p class="v4-section-label">01 / THE EDUVISTA APPROACH</p><h2>Not another list of tutorials.<br><span>A place to actually learn.</span></h2><p class="v4-manifesto-copy">Every topic should answer three questions: what is it, why do we use it, and where will I use it? That is how lessons, examples and practice are organised here.</p></div>
+</section>
+
+<section class="v4-courses wrap">
+  <div class="v4-section-top"><div><p class="v4-section-label">02 / PICK A DIRECTION</p><h2>Start with one skill.<br><span>Build from there.</span></h2></div><a href="/courses" class="v4-all-link">All learning paths <span>↗</span></a></div>
+  <div class="v4-course-grid">
+    <a href="/courses#html" class="v4-course v4-course-html"><span class="v4-course-no">01 / STRUCTURE</span><span class="v4-course-glyph">&lt;h1&gt;</span><h3>HTML</h3><p>Build the skeleton of a page. Learn the elements that give content its meaning.</p><span class="v4-course-bottom">Explore HTML <b>↗</b></span></a>
+    <a href="/courses#css" class="v4-course v4-course-css"><span class="v4-course-no">02 / PRESENTATION</span><span class="v4-course-glyph">Aa</span><h3>CSS</h3><p>Bring structure to life with typography, colour, spacing and responsive layouts.</p><span class="v4-course-bottom">Explore CSS <b>↗</b></span></a>
+    <a href="/courses#javascript" class="v4-course v4-course-js"><span class="v4-course-no">03 / BEHAVIOUR</span><span class="v4-course-glyph">{ }</span><h3>JavaScript</h3><p>Make pages react to people. Work with events, conditions and useful logic.</p><span class="v4-course-bottom">Explore JavaScript <b>↗</b></span></a>
+  </div>
+  <div class="v4-more-topics"><span>WHEN YOU'RE READY FOR MORE</span><a href="/courses#bootstrap">Bootstrap</a><i>·</i><a href="/courses#tailwind">Tailwind</a><i>·</i><a href="/courses#php">PHP & MySQL</a><i>·</i><a href="/courses">jQuery and more</a></div>
+</section>
+
+<section class="v4-workshop">
+ <div class="wrap v4-workshop-inner"><div class="v4-workshop-copy"><p class="v4-section-label">03 / TAKE IT OUT OF THE LESSON</p><h2>Understanding grows<br>when you <em>try it.</em></h2><p>Move from reading to doing. Use a focused workspace to experiment, test an idea and see what your code changes.</p><a href="/coding-lab.html" class="v4-primary">Enter the Coding Lab <span>↗</span></a></div>
+ <div class="v4-workshop-board"><div class="v4-board-top"><span>YOUR WORKBENCH</span><span class="v4-live-dot">READY TO RUN</span></div><div class="v4-board-tabs"><span class="active">HTML</span><span>CSS</span><span>JS</span><span class="v4-board-run">▶ RUN</span></div><div class="v4-board-content"><div class="v4-board-code"><small>index.html</small><code><b>&lt;main&gt;</b><br>&nbsp;&nbsp;<strong>&lt;h1&gt;</strong>My first build<strong>&lt;/h1&gt;</strong><br>&nbsp;&nbsp;<strong>&lt;p&gt;</strong>Made by me.<strong>&lt;/p&gt;</strong><br><b>&lt;/main&gt;</b></code></div><div class="v4-board-result"><small>THE RESULT</small><div class="v4-paper"><span>MY FIRST BUILD</span><h3>Hello, web.</h3><p>Made by me.</p><i></i></div></div></div><div class="v4-board-foot"><span>01 FILE · 1 IDEA AT A TIME</span><span>PREVIEW CONCEPT</span></div></div></div>
+</section>
+
+<section class="v4-practice wrap"><div class="v4-section-top"><div><p class="v4-section-label">04 / YOUR TOOLS</p><h2>Different ways to<br><span>keep moving.</span></h2></div><p class="v4-top-copy">A good learning space gives you more than lessons. Pick the tool that helps with your next step.</p></div>
+<div class="v4-tool-list">
+<a href="/typing.html" class="v4-tool-row"><span class="v4-tool-icon">Aa</span><span class="v4-tool-title">Typing practice</span><span class="v4-tool-desc">Build speed and accuracy with short focused sessions.</span><span class="v4-tool-arrow">↗</span></a>
+<a href="/projects" class="v4-tool-row"><span class="v4-tool-icon">▤</span><span class="v4-tool-title">Guided projects</span><span class="v4-tool-desc">Put separate skills together and make complete pages.</span><span class="v4-tool-arrow">↗</span></a>
+<a href="/account.html" class="v4-tool-row"><span class="v4-tool-icon">↗</span><span class="v4-tool-title">Student dashboard</span><span class="v4-tool-desc">Sign in to keep track of completed lessons and quiz results.</span><span class="v4-tool-arrow">↗</span></a>
+</div>
+</section>
+<section class="v4-last"><div class="wrap v4-last-inner"><p class="v4-section-label">YOUR NEXT STEP STARTS SMALL</p><h2>One page. One new skill.<br><em>Then see where it takes you.</em></h2><a href="/lessons#html" class="v4-primary">Start with the first lesson <span>↗</span></a><span class="v4-last-index">EDUVISTA / LEARN · BUILD · GROW</span></div></section>
 </main>
 <footer class="site-footer"><div class="footer-main"><a class="brand" href="/" aria-label="EDUVISTA home"><span class="brand-mark">E</span><span>EDUVISTA<small>LEARN · BUILD · GROW</small></span></a><p>Clear lessons. Real practice. Skills that grow with you.</p><div class="footer-links"><a href="/courses">Courses</a><a href="/lessons">Lessons</a><a href="/projects">Projects</a><a href="/coding-lab.html">Coding Lab</a><a href="/typing.html">Typing Practice</a><a href="/about">About</a><a href="/contact">Contact</a></div></div><div class="footer-bottom">© 2026 EDUVISTA. Learn at your own pace.</div></footer>
 </body></html>
