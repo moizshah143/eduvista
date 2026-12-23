@@ -42,3 +42,17 @@
 .progress-save-button{display:inline-flex;align-items:center;margin:18px 0 8px;padding:10px 14px;border:1px solid #b8cadd;border-radius:7px;background:#f1f6fb;color:#1b4c7b;font-size:12px;font-weight:800;cursor:pointer}
 .progress-save-button.is-complete{background:#eaf6ef;color:#216642;border-color:#b9dec8}
 @media(max-width:760px){.auth-shell{grid-template-columns:1fr;gap:28px;margin:38px auto 55px}.auth-intro h1{font-size:50px}.auth-card{padding:22px}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-stats{grid-template-columns:1fr}.auth-footer{flex-direction:column}}
+
+
+/* EDUVISTA 2.0 dark theme compatibility for account and dashboard screens */
+.auth-shell,.dashboard-shell{color:#ECDFCC}
+.auth-card,.dashboard-stats article,.dashboard-panel,.dashboard-next{background:#3C3D37!important;color:#ECDFCC!important;border-color:#55584f!important}
+.auth-card h2,.dashboard-heading h1,.dashboard-panel h2,.dashboard-next h2,.dashboard-stats strong{color:#ECDFCC!important}
+.auth-intro p,.auth-hint,.dashboard-stats p,.dashboard-next p,.dashboard-empty{color:#c5c1b5!important}
+.auth-form label{color:#d8d2c5!important}
+.auth-form input{background:#242622!important;color:#ECDFCC!important;border-color:#697565!important}
+.auth-tabs{background:#292b27!important}.auth-tabs button{color:#d8d2c5!important}.auth-tabs button.active{background:#697565!important;color:#fff!important}
+.auth-submit,.signout-button{background:#697565!important;color:#fff!important;border-color:#84917e!important}
+.auth-message{color:#c5d0bb!important}
+.auth-footer{color:#c5c1b5!important}
+.auth-footer a,.dashboard-next a{color:#c2cfb8!important}
