@@ -36,7 +36,8 @@ python:{name:'Python',desc:'Start programming with readable syntax, variables, i
 Object.assign(courses, window.EDUVISTA_EXTRA_COURSES || {});
 const aliases={html5:'html',html:'html',css3:'css',css:'css',javascript:'javascript',js:'javascript',python:'python'};
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search);
-let current=aliases[(params.get('course')||'html').toLowerCase()]||'html',index=Math.max(0,Number(params.get('lesson')||0));
+const requested=(params.get('course')||'html').toLowerCase();
+let current=aliases[requested]||(courses[requested]?requested:'html'),index=Math.max(0,Number(params.get('lesson')||0));
 const readProgress=()=>{try{return JSON.parse(localStorage.getItem('eduvistaLessonProgress')||'{}')}catch(e){return {}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function progress(key){return Math.round(((readProgress()[key]||[]).length/courses[key].lessons.length)*100)}
