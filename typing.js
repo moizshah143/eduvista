@@ -1,0 +1,16 @@
+(() => {
+const passages={english:["Learning to type takes patience and regular practice. Start slowly, keep your hands relaxed, and focus on accuracy before speed.","Every small step helps you improve. Read the words carefully, keep a steady rhythm, and take a short break when you need one.","Good developers practise every day. Clear thinking, careful typing, and useful projects grow together over time."]};
+const $=id=>document.getElementById(id), passageEl=$('typing-passage'), input=$('typing-input'), timeEl=$('time-left'), wpmEl=$('wpm'), accEl=$('accuracy'), errorsEl=$('errors'), statusEl=$('typing-status');
+let language='english',duration=30,passage='',startedAt=0,timer=null,finished=false;const bestKey='eduvista-typing-best-v1';let best=Number(localStorage.getItem(bestKey)||0);$('best-wpm').textContent=best?best+' WPM':'—';
+function makePassage(){const pool=passages.english;return pool[Math.floor(Math.random()*pool.length)];}
+function render(){const typed=input.value;passageEl.replaceChildren();[...passage].forEach((char,i)=>{const span=document.createElement('span');span.textContent=char;if(i<typed.length)span.className=typed[i]===char?'correct':'incorrect';else if(i===typed.length)span.className='current';passageEl.appendChild(span);});}
+function metrics(){const typed=input.value;let correct=0,errors=0;for(let i=0;i<typed.length;i++){if(typed[i]===passage[i])correct++;else errors++;}const elapsed=startedAt?Math.max(1,(Date.now()-startedAt)/1000):0;const wpm=Math.round((correct/5)/Math.max(elapsed/60,1/60));const accuracy=typed.length?Math.round(correct/typed.length*100):100;wpmEl.textContent=wpm;accEl.textContent=accuracy+'%';errorsEl.textContent=errors;return{wpm,accuracy,errors};}
+function stop(){if(timer)clearInterval(timer);timer=null;finished=true;input.disabled=true;const result=metrics();if(result.wpm>best){best=result.wpm;localStorage.setItem(bestKey,String(best));$('best-wpm').textContent=best+' WPM';}statusEl.textContent='Session complete — well done. Restart for another round.';}
+function tick(){const left=Math.max(0,duration-Math.floor((Date.now()-startedAt)/1000));timeEl.textContent=left;if(left<=0)stop();}
+function reset(){if(timer)clearInterval(timer);timer=null;finished=false;startedAt=0;passage=makePassage();input.value='';input.disabled=false;timeEl.textContent=duration;wpmEl.textContent='0';accEl.textContent='100%';errorsEl.textContent='0';statusEl.textContent='Ready when you are.';render();input.focus();}
+input.addEventListener('input',()=>{if(finished)return;if(!startedAt){startedAt=Date.now();timer=setInterval(tick,200);}render();metrics();if(input.value.length>=passage.length)stop();});
+$('restart-typing').addEventListener('click',reset);
+document.querySelectorAll('[data-time]').forEach(btn=>btn.addEventListener('click',()=>{duration=Number(btn.dataset.time);document.querySelectorAll('[data-time]').forEach(b=>b.classList.toggle('active',b===btn));reset();}));
+document.querySelectorAll('[data-language]').forEach(btn=>btn.addEventListener('click',()=>{language=btn.dataset.language;document.querySelectorAll('[data-language]').forEach(b=>b.classList.toggle('active',b===btn));reset();}));
+input.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();reset();}});reset();
+})();

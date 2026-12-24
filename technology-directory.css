@@ -1,0 +1,36 @@
+/* EDUVISTA — full technology catalogue */
+.directory-hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.directory-hero h1{font:800 clamp(38px,5vw,62px)/1.05 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0;color:var(--ink)}
+.directory-hero h1 span{color:var(--brand)}
+.directory-hero p{max-width:760px;color:var(--muted);line-height:1.8}
+.directory-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.directory-stats span{padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font:10px "DM Mono",monospace}
+.tech-directory{padding:28px 0 76px}
+.tech-controls{position:sticky;top:68px;z-index:10;padding:14px 0;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tech-search-wrap{display:flex;align-items:center;gap:10px;max-width:680px;margin-bottom:12px}
+.tech-search-wrap input{width:100%;padding:12px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:13px "DM Sans",sans-serif;outline:none}
+.tech-search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #1f6feb33}
+.tech-count{color:var(--muted);font:11px "DM Mono",monospace;margin:10px 0 18px}
+.tech-filters{display:flex;gap:7px;overflow:auto;padding-bottom:3px;scrollbar-width:thin}
+.tech-filter{white-space:nowrap;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font:11px "DM Sans",sans-serif;cursor:pointer}
+.tech-filter:hover,.tech-filter.is-active{border-color:var(--brand);color:var(--ink);background:#23863622}
+.tech-group{margin:26px 0 38px;scroll-margin-top:160px}
+.tech-group-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.tech-group-head>div{display:flex;align-items:center;gap:12px}
+.tech-group-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--brand);font:700 12px "DM Mono",monospace}
+.tech-group-head h2{margin:0;color:var(--ink);font:700 20px Manrope,sans-serif}
+.tech-group-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.tech-group-count{color:var(--muted);font:10px "DM Mono",monospace;white-space:nowrap}
+.tech-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tech-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--surface);transition:border-color .18s,transform .18s,background .18s}
+.tech-card:hover{border-color:#3fb95099;background:var(--surface-2);transform:translateY(-2px)}
+.tech-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tech-card-mark{display:grid;place-items:center;width:31px;height:31px;border-radius:7px;background:var(--surface-2);color:var(--brand);font:700 11px "DM Mono",monospace}
+.tech-type{color:var(--muted);font:9px "DM Mono",monospace;text-align:right}
+.tech-card h3{margin:13px 0 5px;color:var(--ink);font:700 15px Manrope,sans-serif}
+.tech-card p{min-height:36px;margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.6}
+.tech-card>a{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line);color:var(--accent);font-size:11px;font-weight:650}
+.tech-empty{padding:44px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted)}
+.tech-empty h2{color:var(--ink)}
+@media(max-width:900px){.tech-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tech-card-grid{grid-template-columns:1fr}.tech-group-head{align-items:flex-start}.tech-group-count{padding-top:12px}.tech-controls{top:58px}.directory-hero{padding-top:30px}}
