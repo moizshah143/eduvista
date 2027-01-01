@@ -1,21 +1,36 @@
-# EDUVISTA
+# EduVista
 
-A colorful Roman Urdu coding-learning website for young learners in Pakistan.
+A colorful, beginner-friendly coding-learning website concept that introduces web development topics in accessible Roman Urdu for learners in Pakistan.
 
-**Designed & Developed by Muhammad Moiz**.
+## Project highlights
+
+- Learning paths and course overview.
+- Beginner lessons and a searchable code dictionary.
+- Starter project ideas for hands-on practice.
+- About and contact information.
+- Separate account and authentication interface pages in the project.
+- Additional project notes and setup documentation.
 
 ## Live website
 
-[Open EDUVISTA](https://eduvista-pk.vercel.app/)
+[Open EduVista](https://eduvista-pk.vercel.app/)
 
-## Pages
-- Home: introduction and learning paths
-- Courses: course overview
-- Lessons: beginner lessons and a searchable 70-entry code dictionary
-- Projects: starter project ideas
-- About and Contact: project information and safe contact guidance
+## Tech stack
 
-## Built with
-HTML, CSS, and JavaScript. PHP and MySQL appear as learning examples; this static version does not yet have a PHP backend or database.
+HTML5 · CSS3 · JavaScript
 
-Open `index.html` to browse locally. The files are also ready for static hosting on Vercel.
+PHP and MySQL are referenced in learning material and setup documentation; this repository's static website should not be described as a fully deployed PHP/MySQL backend.
+
+## Run locally
+
+Clone or download the repository, then open `index.html` in a modern browser. The static site is suitable for static hosting. Some remote assets may require an internet connection.
+
+## Project documentation
+
+- [Audit notes](AUDIT.md)
+- [Roadmap](ROADMAP-2.0.md)
+- [Supabase setup notes](SUPABASE_SETUP.md)
+
+## Credits
+
+Designed and developed by **Muhammad Moiz**.
